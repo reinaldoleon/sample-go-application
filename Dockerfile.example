@@ -1,0 +1,27 @@
+# ⚠️ EXAMPLE DOCKERFILE - NOT OPTIMIZED
+# Your task: Optimize this Dockerfile for production use
+
+# Stage 1: Builder (NOT OPTIMIZED - FIX THIS)
+FROM golang:1.21 AS builder
+
+WORKDIR /app
+
+# Copy everything (NOT OPTIMAL - could cache better)
+COPY . .
+
+# Build (NOT OPTIMAL - binary is too large)
+RUN go build -o payment-api main.go
+
+# Stage 2: Runtime (NOT OPTIMIZED - IMAGE TOO LARGE)
+FROM ubuntu:22.04
+
+WORKDIR /app
+
+# Copy binary
+COPY --from=builder /app/payment-api .
+
+# Expose port
+EXPOSE 8080
+
+# Run as root (SECURITY ISSUE - FIX THIS)
+CMD ["./payment-api"]
