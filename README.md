@@ -28,15 +28,13 @@ The application requires **4 environment variables**:
 2. **`API_SECRET_KEY`**: Secret key for internal API authentication
    - Example: `sk_prod_abc123def456...` (64 characters)
    - ⚠️ NEVER commit this to Git
-   - ⚠️ MUST use secrets management
+   - ⚠️ MUST use proper secrets management (research available options)
 
 ### Non-Sensitive Variables (can use ConfigMap):
 3. **`REGION`**: AWS region identifier
-   - Values: `eu-west-1`, `eu-south-2`, `us-east-1`, `sa-east-1` (Examples)
    - Used for latency metrics and logging
 
 4. **`ENVIRONMENT`**: Deployment environment
-   - Values: `dev`, `staging`, `production` (Examples)
    - Used for feature flags and logging level
 
 ## Running Locally
@@ -82,22 +80,3 @@ Bonus: Create `ApplicationSet` for multi-region deployment (Spain + Mexico).
 ### 5. CI/CD Pipeline Integration
 
 Create and add stages to `.gitlab-ci.yml`
-
-## Tips
-
-💡 **Start simple**: Get a basic Dockerfile + Helm chart working first, then optimize.
-
-💡 **Secrets first**: Don't skip secrets management - it's critical for fintech.
-
-💡 **Test locally**: Use `helm template` to preview manifests before deploying.
-
-💡 **Document decisions**: Document your secrets management choice and rationale in DECISIONS.md.
-
-💡 **Use templates**: Review `templates/helm-chart-structure/` for reference structure.
-
-## Questions?
-
-- ✅ "How do I structure the Helm chart?" → Check `templates/helm-chart-structure/`
-- ✅ "How do I handle secrets?" → Check `docs/helm-secrets-management.md`
-- ✅ "How do I optimize Docker?" → Check `docs/docker-best-practices.md`
-- ❌ "Can you help me write the Helm chart?" → That's what we're evaluating! 😊
